@@ -1,0 +1,46 @@
+<div class="main">
+  <h2>Vos informations</h2>
+
+  <form [formGroup]="signUpForm" (ngSubmit)="onsubmit()">
+    <input type="text" formControlName="fullName" placeholder="Nom complet">
+    <input type="email" formControlName="mail" placeholder="Email">
+    <input type="tel" formControlName="tel" placeholder="Tel">
+
+    <select formControlName="sexe">
+      <option value="">Sélectionner votre sexe</option>
+      <option value="M">Homme</option>
+      <option value="F">Femme</option>
+    </select>
+
+    <h2>Jeux favoris</h2>
+
+    <div formArrayName="jeux">
+      <div *ngFor="let jeuxFav of jeuxArray.controls; let i = index" class="autocomplete-container">
+        <input [formControlName]="i"
+               placeholder="Jeu n°{{ i + 1 }}"
+               (input)="onSearch(i, $event)"
+               (focus)="openDropdown(i, $event)"
+               (blur)="closeDropdownWithDelay(i)">
+               
+        <button *ngIf="i > 0" (click)="removeGame(i)" type="button">Retirer</button>
+      </div>
+    </div>
+
+    <button type="button" (click)="addGame()">Ajouter un jeu</button>
+
+    <div *ngIf="dropdownVisible && activeInputIndex !== null && suggestions[activeInputIndex]?.length" 
+         class="global-dropdown" 
+         [style.top.px]="dropdownPosition.top" 
+         [style.left.px]="dropdownPosition.left" 
+         [style.width.px]="dropdownPosition.width"
+         (mousedown)="$event.preventDefault()">
+      <div class="dropdown-item" 
+           *ngFor="let suggestion of suggestions[activeInputIndex]"
+           (click)="selectSuggestion(activeInputIndex!, suggestion)">
+        {{ suggestion }}
+      </div>
+    </div>
+
+    <button type="submit">S'inscrire</button>
+  </form>
+</div>

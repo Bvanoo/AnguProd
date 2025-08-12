@@ -1,0 +1,24 @@
+<div class="main">
+  <div class="gameCard">
+    @if(jeux().length){
+
+      @for (jeu of jeux(); track $index) {
+  <div>
+    <h2>{{$index+((this._Nav.page-1)*8)+1}}  {{ jeu.name }}</h2>
+    <header [style.background-image]="'url(' + jeu.background_image + ')'">
+      @if (jeu.clipUrl) {
+        <video controls width="100%" height="100%">
+          <source [src]="jeu.clipUrl" type="video/mp4">
+        </video>
+      }
+    </header>
+  </div>
+}
+    }
+  </div>
+  <div class="btn">
+    <button (click)="prevPage()" [disabled]="_Nav.page === 1">Précédent</button>
+    <span>Page {{ _Nav.page }}</span>
+    <button (click)="nextPage()">Suivant</button>
+  </div>
+</div>

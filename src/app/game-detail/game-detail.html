@@ -1,0 +1,140 @@
+<!-- game-detail.html - Version corrigée pour les stores -->
+<div class="game-detail-container" *ngIf="!loading() && game(); else loadingTemplate">
+  <div class="hero-section" [style.background-image]="'url(' + game().background_image + ')'">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h1 class="game-title">{{ game().name }}</h1>
+        <div class="game-meta">
+          <span class="release-date">{{ getFormattedDate(game().released) }}</span>
+          <div class="rating" *ngIf="game().rating">
+            <span class="rating-value" [style.color]="getRatingColor(game().rating)">
+              {{ game().rating }}/5
+            </span>
+            <span class="rating-count">({{ game().ratings_count }} votes)</span>
+          </div>
+          <div class="metacritic" *ngIf="game().metacritic">
+            <span class="metacritic-score" [style.background-color]="getMetacriticColor(game().metacritic)">
+              {{ game().metacritic }}
+            </span>
+          </div>
+        </div>
+        <div class="genres">
+          <span class="genre" *ngFor="let genre of game().genres">
+            {{ genre.name }}
+          </span>
+        </div>
+        <div class="platforms">
+          <span class="platform" *ngFor="let platform of game().platforms">
+            {{ platform.platform.name }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+
+    <section class="description-section" *ngIf="game().description_raw">
+      <h2>À propos</h2>
+      <div class="description-content">
+        <p>{{ game().description_raw }}</p>
+      </div>
+    </section>
+
+    <section class="gallery-section" *ngIf="screenshots().length || trailers().length">
+      <h2>Médias</h2>
+      <div class="media-container">
+        <div class="main-media">
+          <div *ngIf="activeImageIndex() < screenshots().length" class="main-image">
+            <img [src]="screenshots()[activeImageIndex()].image" [alt]="game().name">
+          </div>
+          <div *ngIf="activeImageIndex() >= screenshots().length && trailers().length" class="main-video">
+            <video controls [src]="trailers()[activeImageIndex() - screenshots().length].data.max"></video>
+          </div>
+        </div>
+
+        <div class="thumbnails">
+          <div class="thumbnail" *ngFor="let screenshot of screenshots(); let i = index"
+            [class.active]="i === activeImageIndex()" (click)="changeActiveImage(i)">
+            <img [src]="screenshot.image" [alt]="'Screenshot ' + (i + 1)">
+          </div>
+          <div class="thumbnail video-thumb" *ngFor="let trailer of trailers(); let i = index"
+            [class.active]="(i + screenshots().length) === activeImageIndex()"
+            (click)="changeActiveImage(i + screenshots().length)">
+            <div class="play-icon">▶</div>
+            <span>Trailer {{ i + 1 }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <div class="info-card">
+        <h3>Développeurs</h3>
+        <div class="developers">
+          <span *ngFor="let dev of game().developers">{{ dev.name }}</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>Éditeurs</h3>
+        <div class="publishers">
+          <span *ngFor="let pub of game().publishers">{{ pub.name }}</span>
+        </div>
+      </div>
+
+      <div class="info-card" *ngIf="game().esrb_rating">
+        <h3>Classification</h3>
+        <div class="esrb-rating">
+          <span>{{ game().esrb_rating.name }}</span>
+        </div>
+      </div>
+
+      <div class="info-card" *ngIf="game().playtime">
+        <h3>Durée de jeu</h3>
+        <div class="playtime">
+          <span>{{ game().playtime }} heures</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="achievements-section" *ngIf="achievements().length">
+      <h2>Succès populaires</h2>
+      <div class="achievements-grid">
+        <div class="achievement" *ngFor="let achievement of achievements()">
+          <img [src]="achievement.image" [alt]="achievement.name" onerror="this.style.display='none'">
+          <div class="achievement-info">
+            <h4>{{ achievement.name }}</h4>
+            <p>{{ achievement.description }}</p>
+            <span class="achievement-percent">{{ achievement.percent }}% des joueurs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stores-section" *ngIf="getGameStores().length">
+      <h2>Où acheter</h2>
+      <div class="stores-grid">
+        <a *ngFor="let store of getGameStores()" [href]="getStoreUrl(store)" target="_blank" class="store-link"
+          rel="noopener noreferrer">
+          <span class="store-name">{{ getStoreName(store) }}</span>
+          <span class="external-link">↗</span>
+        </a>
+      </div>
+
+      <div class="no-stores" *ngIf="!getGameStores().length && !loading()">
+        <p>Aucune plateforme de vente disponible pour ce jeu.</p>
+      </div>
+    </section>
+
+
+
+  </div>
+</div>
+
+<ng-template #loadingTemplate>
+  <div class="loading-container">
+    <div class="loading-spinner"></div>
+    <p>Chargement des détails du jeu...</p>
+  </div>
+</ng-template>

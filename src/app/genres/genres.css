@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+.main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+}
+
+.gameCard {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(32%, 1fr));
+    max-width: calc(3 * 30% + 2 * 25px);
+}
+
+.gameCard>div {
+    border-radius: 15px;
+    height: 35vh;
+    width: auto;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    margin: 35px;
+}
+
+.gameCard>div:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.7),
+        0 0 30px rgba(0, 255, 255, 0.5);
+}
+
+.gameCard div h2 {
+    font-size: 1rem;
+    padding: 10px 15px;
+    background: rgba(0, 0, 0, 0.6);
+    margin: 0;
+    color: #fff;
+    text-shadow: 0 0 5px #ff00ff, 0 0 10px #00ffff;
+    overflow: hidden;
+}
+
+header {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    height: 100%;
+    overflow: hidden;
+}
+
+header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+header video {
+    border: none;
+    width: 100%;
+    height: 100%;
+    
+}
+
+button {
+    padding: 10px 20px;
+    margin: 15px 5px;
+    border: 2px solid #ff00ff;
+    border-radius: 8px;
+    background: transparent;
+    color: #00ffff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px #00ffff;
+}
+
+button:hover:not(:disabled) {
+    background: #ff00ff;
+    color: #0d0d0d;
+    box-shadow: 0 0 8px #ff00ff, 0 0 15px #00ffff;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+span {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #fff;
+    text-shadow: 0 0 5px #00ffff;
+}

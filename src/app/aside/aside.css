@@ -1,0 +1,114 @@
+nav {
+  position: fixed;
+  left: 0;
+  top: 12vh;
+  width: 12vw;
+  height: 76vh;
+  color: #e0e0e0;
+  overflow-y: auto;
+  font-family: 'Orbitron', sans-serif;
+
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      >button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 500;
+        width: 100%;
+        border: none;
+        color: inherit;
+        padding: 12px 16px;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+        margin: 0;
+        color: #fff;
+        text-shadow: 0 0 5px #ff00ff, 0 0 5px #00ffff;
+
+        .left {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          flex-grow: 1;
+        }
+
+        .icon {
+          font-size: 1rem;
+          color: #79fdfd;
+          text-shadow: 0 0 4px rgba(0, 225, 255, 0.637);
+          transition: color 0.3s, text-shadow 0.3s;
+        }
+
+        .label {
+          white-space: nowrap;
+          font-size: 1.2rem;
+        }
+
+        .arrow {
+          width: 20px;
+          height: 20px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: transform 0.25s ease, color 0.3s;
+          color: #9fd6ff;
+        }
+      }
+
+      & button:hover {
+        color: #d5a2ff;
+      }
+    }
+
+    ul {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.7s ease, opacity 0.7s ease;
+
+      li button {
+        padding-left: 32px;
+        font-size: 14px;
+        color: #bdbdbd;
+        transition: color 0.3s;
+
+        &:hover {
+          color: #d5a2ff;
+        }
+      }
+
+    }
+
+    li.openRelease>ul,
+    li.openStyle>ul,
+    li.openBest>ul {
+      max-height: 2000px;
+      opacity: 1;
+    }
+
+    li.openRelease>button .arrow,
+    li.openStyle>button .arrow,
+    li.openBest>button .arrow {
+      transform: rotate(90deg);
+      color: #c8a2ff;
+    }
+  }
+}
+
+nav::-webkit-scrollbar {
+  display: none;
+}
+
+li:hover {
+  button {
+    .icon {
+      color: #c8a2ff;
+      text-shadow: 0 0 6px rgba(200, 162, 255, 0.4);
+    }
+  }
+}

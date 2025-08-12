@@ -1,0 +1,51 @@
+<!-- banner.html - Version améliorée avec meilleure UX -->
+<header>
+    <img src="LogoGleam.png" alt="Logo Gleam">
+    <div class="search-container">
+        <input type="text" 
+               [(ngModel)]="search" 
+               placeholder="Rechercher un jeu..."
+               (input)="onSearch($event)"
+               (focus)="onFocus($event)"
+               (blur)="onBlur()"
+               (keydown)="onKeyDown($event)"
+               autocomplete="off"
+               spellcheck="false">
+        <button (click)="goToGameDetail()" 
+                [disabled]="!search.trim()"
+                title="Rechercher et voir les détails">
+            Go !
+        </button>
+        
+        <div *ngIf="showDropdown()" 
+             class="search-dropdown"
+             [style.top.px]="dropdownPosition.top"
+             [style.left.px]="dropdownPosition.left"
+             [style.width.px]="dropdownPosition.width"
+             (mousedown)="$event.preventDefault()">
+            <div class="search-item"
+                 *ngFor="let game of suggestions(); let i = index"
+                 (click)="selectGame(game)"
+                 [title]="game.name">
+                <img [src]="game.background_image" 
+                     [alt]="game.name"
+                     class="game-thumbnail"
+                     onerror="this.style.display='none'"
+                     loading="lazy">
+                <div class="game-info">
+                    <span class="game-name">{{ game.name }}</span>
+                    <span class="game-released" *ngIf="game.released">
+                        {{ game.released | date:'yyyy' }}
+                    </span>
+                    <span class="game-rating" *ngIf="game.rating">
+                        ⭐ {{ game.rating }}/5
+                    </span>
+                </div>
+            </div>
+            <div class="search-footer" *ngIf="suggestions().length === 8">
+                <span>Appuyez sur "Go" pour voir plus de résultats</span>
+            </div>
+        </div>
+    </div>
+    <button (click)="_router.goToSignUp()">S'inscrire</button>
+</header>
