@@ -55,4 +55,7 @@ export class Genres implements OnInit {
       this.loadGamesByGenre(this.currentGenre()!);
     }
   }
+      goToGameDetail(gameId: string) {
+    this._Nav.goToGameDetail(gameId);
+  }
 }

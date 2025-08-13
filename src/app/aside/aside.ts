@@ -52,12 +52,27 @@ export class Aside implements OnInit {
 
   openMenuRelease(): void {
     this.isOpenRelease = !this.isOpenRelease;
+    if (this.isOpenStyle) {
+      this.isOpenStyle = !this.isOpenStyle
+    }else if(this.isOpenBest){
+      this.isOpenBest = !this.isOpenBest
+    }
   }
   openMenuStyle(): void {
     this.isOpenStyle = !this.isOpenStyle;
+    if (this.isOpenBest) {
+      this.isOpenBest = !this.isOpenBest
+    }else if(this.isOpenRelease){
+      this.isOpenRelease = !this.isOpenRelease
+    }
   }
   openMenuBest(): void {
     this.isOpenBest = !this.isOpenBest;
+    if (this.isOpenStyle) {
+      this.isOpenStyle = !this.isOpenStyle
+    }else if(this.isOpenRelease){
+      this.isOpenRelease = !this.isOpenRelease
+    }
   }
 
   selectGenre(genreName: string) {

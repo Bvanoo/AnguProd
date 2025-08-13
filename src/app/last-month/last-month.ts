@@ -45,4 +45,7 @@ loadMonth() {
       this.loadMonth();
     }
   }
+      goToGameDetail(gameId: string) {
+    this._Nav.goToGameDetail(gameId);
+  }
 }

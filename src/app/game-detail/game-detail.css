@@ -6,9 +6,10 @@
 }
 
 .hero-section {
-    height: 60vh;
-    background-size: cover;
+    height: 80vh;
+    background-size: contain;
     background-position: center;
+    background-repeat: no-repeat;
     position: relative;
     display: flex;
     align-items: flex-end;
@@ -144,7 +145,10 @@ section h2 {
 }
 
 .main-media {
-    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 650px;
     border-radius: 10px;
     overflow: hidden;
     box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
@@ -154,7 +158,7 @@ section h2 {
 .main-video video {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+
 }
 
 .thumbnails {
@@ -248,7 +252,6 @@ section h2 {
 .achievements-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 20px;
 }
 
 .achievement {
@@ -256,14 +259,29 @@ section h2 {
     gap: 15px;
     background: rgba(13, 13, 13, 0.6);
     padding: 15px;
+    margin: 15px;
     border-radius: 10px;
     border: 1px solid rgba(159, 214, 255, 0.2);
     transition: transform 0.3s ease;
 }
 
 .achievement:hover {
+    background: rgba(159, 214, 255, 0.1);
     transform: translateY(-3px);
     box-shadow: 0 5px 15px rgba(0, 255, 255, 0.2);
+    .achievement-info{
+        background-color: transparent;
+        h4{
+            background-color: transparent;
+        }
+        p{
+            background-color: transparent;
+        }
+        span{
+            background-color: transparent;
+        }
+
+    }
 }
 
 .achievement img {
@@ -302,7 +320,7 @@ section h2 {
     justify-content: space-between;
     align-items: center;
     padding: 15px 20px;
-    background: rgba(13, 13, 13, 0.8);
+    /* background: rgba(13, 13, 13, 0.8); */
     border: 1px solid rgba(159, 214, 255, 0.4);
     border-radius: 8px;
     color: #9fd6ff;
@@ -320,6 +338,10 @@ section h2 {
     }
 }
 
+.store-name{
+    background-color: transparent;
+}
+
 .external-link {
     font-size: 1.2rem;
     color: #00ffff;
@@ -333,6 +355,9 @@ section h2 {
     justify-content: center;
     min-height: 80vh;
     gap: 20px;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    text-shadow: 0 0 5px #ff00ff, 0 0 5px #00ffff;
 }
 
 .loading-spinner {

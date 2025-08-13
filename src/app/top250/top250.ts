@@ -40,4 +40,7 @@ loadTop250() {
     }
   }
 
+      goToGameDetail(gameId: string) {
+    this._Nav.goToGameDetail(gameId);
+  }
 }

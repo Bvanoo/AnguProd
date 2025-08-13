@@ -32,5 +32,8 @@ export class BestOfLastYear {
     });
   }
 
+    goToGameDetail(gameId: string) {
+    this._Nav.goToGameDetail(gameId);
+  }
 
 }

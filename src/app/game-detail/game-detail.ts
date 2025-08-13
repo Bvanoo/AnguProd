@@ -76,7 +76,7 @@ export class GameDetail implements OnInit {
     return new Date(dateString).toLocaleDateString('fr-FR');
   }
 
-  getSanitizedDescription(): SafeHtml {
+  getDescription(): SafeHtml {
     const game = this.game();
     if (!game?.description) return '';
     return this.sanitizer.bypassSecurityTrustHtml(game.description);

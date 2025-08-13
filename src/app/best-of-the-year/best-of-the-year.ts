@@ -29,4 +29,7 @@ loadBestOfYear() {
     this.jeux.set(response.results);
   });
 }
+  goToGameDetail(gameId: string) {
+  this._Nav.goToGameDetail(gameId);
+}
 }

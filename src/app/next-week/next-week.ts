@@ -47,5 +47,7 @@ loadNextWeek() {
     }
   }
 
-
+    goToGameDetail(gameId: string) {
+    this._Nav.goToGameDetail(gameId);
+  }
 }

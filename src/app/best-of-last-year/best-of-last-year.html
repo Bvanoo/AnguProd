@@ -3,7 +3,7 @@
     @if(jeux().length){
 
     @for (jeu of jeux(); track $index) {
-    <div>
+    <div (click)="goToGameDetail(jeu.id)">
       <h2>{{$index+1}} {{ jeu.name }}</h2>
       <header [style.background-image]="'url(' + jeu.background_image + ')'">
         @if (jeu.clipUrl) {
