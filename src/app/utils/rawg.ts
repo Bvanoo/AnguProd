@@ -1,6 +1,6 @@
 // rawg.ts - Service mis à jour
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -10,7 +10,7 @@ export class Rawg {
   apiKey = "4d03d34a83644b019594665f03cee8b3"
   baseUrl = 'https://api.rawg.io/api';
 
-  constructor(private http: HttpClient) {}
+  http= inject(HttpClient)
 
   getGames(page: number = 1, pageSize = 9, dates?: string, ordering?: string, genres?: string): Observable<any> {
     let url = `${this.baseUrl}/games?key=${this.apiKey}&page=${page}&page_size=${pageSize}`;

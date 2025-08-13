@@ -1,11 +1,11 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
 })
 export class Navigation {
-  constructor(private router: Router) {}
+  router = inject(Router)
   
   goToMain(){
     this.router.navigate(['/main'])

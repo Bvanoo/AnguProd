@@ -95,7 +95,6 @@ header button:hover {
 }
 
 .search-item:hover {
-    background-color: rgba(0, 255, 255, 0.1);
     transform: translateX(5px);
 }
 
